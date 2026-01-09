@@ -62,7 +62,7 @@ Operator initiated RTC time change while sequence is running
 
 * Immediately after the incident, the team amended the procedure to cancel all sequences prior to setting the time.  
 * Saidi Adams created a ticket to have the RTC component cancel all running sequences when a time set command has been initiated. [Open-Source-Space-Foundation/proves-core-reference#282](https://github.com/Open-Source-Space-Foundation/proves-core-reference/issues/282)
-* Nate Gay will create a ticket to discuss having managers that monitor sequences may want to monitor for unexpected changes in time and cancel running sequences if one is detected. [Open-Source-Space-Foundation/proves-core-reference#283](https://github.com/Open-Source-Space-Foundation/proves-core-reference/issues/283)
+* Nate Gay created a ticket to discuss having managers that monitor sequences may want to monitor for unexpected changes in time and cancel running sequences if one is detected. [Open-Source-Space-Foundation/proves-core-reference#283](https://github.com/Open-Source-Space-Foundation/proves-core-reference/issues/283)
 
 # Artifacts
 
