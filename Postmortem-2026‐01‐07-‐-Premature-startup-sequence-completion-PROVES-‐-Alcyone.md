@@ -66,7 +66,7 @@ Operator initiated RTC time change while sequence is running
 
 # Artifacts
 
-[Logs Postmortem 2026-01-07 - Premature startup sequence completion PROVES - Alcyone.txt](https://github.com/user-attachments/files/24533069/Logs.Postmortem.2026-01-07.-.Premature.startup.sequence.completion.PROVES.-.Alcyone.txt)
+[FPrime GDS Logs Postmortem 2026-01-07 - Premature startup sequence completion PROVES - Alcyone.txt](https://github.com/user-attachments/files/24533069/Logs.Postmortem.2026-01-07.-.Premature.startup.sequence.completion.PROVES.-.Alcyone.txt)
 
 https://github.com/user-attachments/assets/23143f65-8995-4def-b4d4-71625d9fd67b
 
