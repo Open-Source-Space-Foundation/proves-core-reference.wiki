@@ -4,7 +4,7 @@ The PROVES \- Alcyone satellite has a premature antenna deployment in the clean 
 
 # Leadup
 
-At 10:44am the remove before flight (RBF) pin was removed, a pre-loaded startup sequence began running with a 45 minute wait before deploying the burn wire. At 10:56am the team synced the time from the stock RTC time of January 1, 2000 to January 7, 2026\.
+At 10:48am the remove before flight (RBF) pin was removed, a pre-loaded startup sequence began running with a 45 minute wait before deploying the burn wire. At 10:56am the team synced the time from the stock RTC time of January 1, 2000 to January 7, 2026\.
 
 # Fault
 
@@ -34,6 +34,7 @@ At 11:12am Evan Jellison completed retying the antenna burn wire.
 # Timeline
 
 * **10:44** – Satellite unpacked.  
+* **10:48** – Remove Before Flight pin removed.
 * **10:49** – Startup sequence removed.  
 * **10:52** – All sequences uploaded.  
 * **10:53** – Antenna deploy file removed.  
