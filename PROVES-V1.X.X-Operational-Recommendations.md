@@ -39,3 +39,23 @@ Software should continue.
 ### Actual behavior
 
 Software stops
+
+Ops Constraint #2: Packet Collisions During Uploads
+Short summary
+
+During uploads, the current ground station can transmit packets too quickly, causing packets to overlap and corrupt each other.
+
+Description
+
+The ground station does not block on radio transmit completion, allowing multiple packets to be sent before the radio is ready. This can cause packet interleaving and operator confusion, especially during uploads.
+
+Workaround
+
+Until the radio library is updated to block on transmit completion, operators must run the ground station with the correct radio cooldown and in spew mode:
+
+LoRa Mode 8: radio_cooldown = 2
+
+LoRa Mode 7: radio_cooldown = 1
+
+Ground station radio parameters must match flight radio parameters.
+
