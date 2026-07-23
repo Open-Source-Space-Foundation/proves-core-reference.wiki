@@ -9,4 +9,4 @@ DRAFT @nateinaction intends to work more on this starting Monday, July 27, 2026
 * Add get boot count and sequence number
 * Check bypass commands
 
-TODO: Update current list with links to previous examples. Maybe a video showing how to determine spacecraft orientation?
+TODO: Update current list with links to previous examples. Maybe a video showing how to determine spacecraft orientation? Maybe make each bullet a separate section. Explain how to load sequences with screenshots and so on and so on.
