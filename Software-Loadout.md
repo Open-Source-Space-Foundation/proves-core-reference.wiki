@@ -1,0 +1,12 @@
+DRAFT @nateinaction intends to work more on this starting Monday, July 27, 2026
+
+* load sequences
+* determine spacecraft orientation and set in `ImuManager.fpp`
+* wire detumble Manager in topology
+* wire mode manager in topology
+* Set spacecraft ID in `ComCfg.fpp`
+* Set Sat NameArg in Amateur Radio fpp
+* Add get boot count and sequence number
+* Check bypass commands
+
+TODO: Update current list with links to previous examples. Maybe a video showing how to determine spacecraft orientation?
