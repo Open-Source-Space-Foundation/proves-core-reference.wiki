@@ -1,5 +1,9 @@
 DRAFT @nateinaction intends to work more on this starting Monday, July 27, 2026
 
+Please feel free to start and flesh this out if you feel inclined!
+
+TODO: Update current list with links to previous examples. Probably use david-cubesat repo `configure` branch as example. Maybe a video showing how to determine spacecraft orientation? Maybe make each bullet a separate section. Explain how to load sequences with screenshots and so on and so on.
+
 * load sequences
 * determine spacecraft orientation and set in `ImuManager.fpp`
 * wire detumble Manager in topology
@@ -8,5 +12,3 @@ DRAFT @nateinaction intends to work more on this starting Monday, July 27, 2026
 * Set Sat NameArg in Amateur Radio fpp
 * Add get boot count and sequence number
 * Check bypass commands
-
-TODO: Update current list with links to previous examples. Maybe a video showing how to determine spacecraft orientation? Maybe make each bullet a separate section. Explain how to load sequences with screenshots and so on and so on.
