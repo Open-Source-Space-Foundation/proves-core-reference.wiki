@@ -17,6 +17,6 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Change the HardCodedStartup.h for to 1 
 
 Write Down the Following Values:
-* Boot Count
+* **Boot Count**
 * Sequence Number
 * Name of all the Files
