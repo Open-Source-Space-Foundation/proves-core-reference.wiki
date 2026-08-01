@@ -61,3 +61,4 @@ Edge Cases
 - RTC: Time Set Command, Time Set being removed. What happens to Detumble/sequences/any compnent that depends on time
 
 
+Test satellite jamming with two spacecraft and run the startup
