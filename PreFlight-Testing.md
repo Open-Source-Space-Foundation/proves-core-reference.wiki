@@ -53,6 +53,7 @@ This is a big one, we only realized we had RAM issues last time because we ran s
 
 Check we get all the telemetry we need as we toggle the different levels of telemetry.
 
+Run startup with nothing in pre_deployment.tlm, then downlink it when its done
 
 Edge Cases
 
