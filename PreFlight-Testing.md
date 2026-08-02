@@ -18,7 +18,7 @@ We also want to test the satellite starting up in a number of configurations:
 
 3. Day of the life testing
 
-Using the Radio as an operator, uplink the sequences and run the day in the life tests. These include
+Using the Radio as an operator, uplink the sequences and run the day in the life tests (test_day_in_the_life.py). These include
 
 - Changing the radio settings with radio_fast.seq
 - Running payload operations using
