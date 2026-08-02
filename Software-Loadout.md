@@ -15,6 +15,7 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
+* Uplink code into second bootloader slot
 
 Write Down the Following Values:
 * **Boot Count**
