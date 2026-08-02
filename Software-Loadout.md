@@ -10,7 +10,6 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * wire mode manager in topology
 * Set spacecraft ID in `ComCfg.fpp`
 * Set Sat NameArg in Amateur Radio fpp
-* Add get boot count and sequence number
 * Check bypass commands
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
