@@ -19,6 +19,6 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * (Cal Poly Pomona only) Set RTC time to Proc time
 
 Write Down the Following Values:
-* **Boot Count**
+* Boot Count
 * Sequence Number
-* Name of all the Files
+* List all files
