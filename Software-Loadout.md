@@ -273,6 +273,8 @@ modeManager.loadSwitchTurnOff[0] -> face0LoadSwitch.turnOff
 
 ### 3.6 Spacecraft ID
 
+Set the assigned SCID for this satellite so ground stations can identify your satellite from other PROVES Kit-based satellites.
+
 `PROVESFlightControllerReference/project/config/ComCfg.fpp`:
 
 ```
@@ -281,9 +283,6 @@ module ComCfg {
     dictionary constant SpacecraftId = 0x0044
 }
 ```
-
-Set the assigned SCID for this satellite (`david-cubesat` used `0x0003`). This is the CCSDS
-spacecraft ID in every TM/TC frame; two satellites in the same pod **must not** share it.
 
 Remember to update the ground side to match ([§2.2](#22-yamcs-optional)): the YAMCS adapter's
 `SPACECRAFT_ID` (decimal) and `yamcs/yamcs-data/etc/yamcs.fprime-project.yaml`.
