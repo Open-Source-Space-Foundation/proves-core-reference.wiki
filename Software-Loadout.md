@@ -1,5 +1,3 @@
-# Software Loadout
-
 > # ⚠️ Work in Progress
 
 How to take a stock `proves-core-reference` and turn it into the flight build for a specific
