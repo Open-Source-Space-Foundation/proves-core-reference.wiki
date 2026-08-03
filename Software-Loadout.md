@@ -17,6 +17,7 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Change the HardCodedStartup.h for to 1 
 * Uplink code into second bootloader slot
 * (Cal Poly Pomona only) Set RTC time to Proc time
+* Delete pre-deployment telemetry
 
 Write Down the Following Values:
 * Boot Count
