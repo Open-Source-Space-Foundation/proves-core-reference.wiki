@@ -284,7 +284,7 @@ module ComCfg {
 }
 ```
 
-Remember to update the ground side to match ([§2.2](#22-yamcs-optional)): the YAMCS adapter's
+Remember to update the ground side to match the YAMCS adapter's
 `SPACECRAFT_ID` (decimal) and `yamcs/yamcs-data/etc/yamcs.fprime-project.yaml`.
 
 ### 3.7 Verify the authentication bypass allowlist
@@ -304,7 +304,7 @@ static constexpr uint32_t kBypassOpCodes[] = {
 };
 ```
 
-Opcodes shift whenever component base IDs or the topology change, so after `make build` verify
+Opcodes may shift whenever component base IDs or the topology change, so after `make build` verify
 every entry still resolves to the command its comment claims. Run this from the repo root:
 
 ```shell
