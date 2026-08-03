@@ -1,47 +1,10 @@
 # Software Loadout
 
-> # ⚠️ DRAFT — NOT FLIGHT-APPROVED
->
-> # ⚠️ NEEDS HUMAN REVIEW BEFORE USE
->
-> **Do not use this page as a flight procedure yet.**
->
-> This document was reconstructed from the source tree, the `david-cubesat` `configuration`
-> branch, and an informal checklist. It has **not** been walked through end-to-end against real
-> hardware, and no step here has been signed off by the FSW lead.
->
-> There are **nine open questions** marked **NEEDS CONFIRMATION** throughout. At least two of
-> them are load-bearing:
->
-> - [§3.5](#35-amateur-radio-satellite-name) — the amateur radio satellite name has no known home
->   in current `main`; the component it used to live in no longer has that command.
-> - [§5.5](#55-preload-the-update-image-into-the-second-bootloader-slot) — "preload but do not
->   use" conflicts with arming `CONFIGURE_NEXT_BOOT, TEST`. The safer reading is documented, but
->   it is an assumption.
->
-> Every command name, file path, and parameter default below was checked against the built
-> topology dictionary and the source at the commits listed under
-> [Provenance](#provenance) — but *verification that
-> the values are correct* is not the same as *verification that the procedure is right*. Review
-> each section against how your team actually builds and delivers, correct it, and delete this
-> banner once a human has owned it.
+> # ⚠️ Work in Progress
 
 How to take a stock `proves-core-reference` and turn it into the flight build for a specific
 PROVES Kit satellite, then get that build and its supporting files onto the flight controller
 before delivery.
-
-Read this alongside [PreFlight Testing](PreFlight-Testing) (what to test once loaded) and
-[PROVES V1.X.X Operational Recommendations](PROVES-V1.X.X-Operational-Recommendations) (what not
-to do in flight).
-
-**Worked example:** the [`david-cubesat`](https://github.com/Open-Source-Space-Foundation/david-cubesat)
-repo, [`configuration` branch](https://github.com/Open-Source-Space-Foundation/david-cubesat/tree/configuration).
-Its whole mission delta is four commits — that is the size a loadout should be. Note that
-`david-cubesat` forked when the source tree was named `FprimeZephyrReference/`; on current `main`
-it is `PROVESFlightControllerReference/`. Paths below use the current name.
-
-> Items marked **NEEDS CONFIRMATION** are things this document's author could not verify
-> against the current `main`. Confirm with the FSW lead before flight and update this page.
 
 ---
 
@@ -260,16 +223,24 @@ modeManager.loadSwitchTurnOff[0] -> face0LoadSwitch.turnOff
 ... (same five)
 ```
 
-### 3.5 Amateur radio satellite name
+### 3.5 Per-mission values
 
-> **NEEDS CONFIRMATION.** The original checklist says *"Set Sat NameArg in Amateur Radio fpp"*,
-> and on `david-cubesat` this was `satNameArg("PROVES - Electra")` inside
-> `AmateurRadio::Repeat_Name_cmdHandler`. On current `main` the `AmateurRadio` component has only
-> `TELL_JOKE` and its joke events — `Repeat_Name`, `radio_name`, and `satNameArg` no longer exist,
-> and no callsign/name string was found anywhere in the tree. Either this step is obsolete or the
-> name now lives somewhere this document's author did not find. Resolve before flight; if the
-> component is re-added, the string is set in
-> `PROVESFlightControllerReference/Components/AmateurRadio/AmateurRadio.cpp`.
+#### Cal Poly — *Taygeta*
+
+| Item | Value |
+|---|---|
+| Spacecraft ID (`ComCfg.fpp`) | `4` |
+| Default RTC to proc time ([`RtcManager.fpp`](https://github.com/Open-Source-Space-Foundation/proves-core-reference/blob/451c5bcb74e38cc23942521ad2d1223b34a5aca9/PROVESFlightControllerReference/Components/Drv/RtcManager/RtcManager.fpp#L20)) | Set `default` to `TB_PROC_TIME` |
+
+#### TXST — *Maia*
+
+| Item | Value |
+|---|---|
+| Spacecraft ID (`ComCfg.fpp`) | `5` |
+| Extra | Merge the Mosaic component into the `configuration` branch |
+
+> Spacecraft IDs are given above as decimal; `ComCfg.fpp` takes hex (`0x0004`, `0x0005`). Confirm
+> which is intended.
 
 ### 3.6 Spacecraft ID
 
@@ -592,29 +563,6 @@ Also record, for the record:
 - Downlink divider value
 - Whether `DEFAULT_STARTUP_VALUE` is `1`
 - Confirmation that no `/antenna` directory exists
-
----
-
-## 7. Per-mission values
-
-### Cal Poly — *Taygeta*
-
-| Item | Value |
-|---|---|
-| Spacecraft ID (`ComCfg.fpp`) | `4` |
-| Amateur radio name | `Taygeta` (see [§3.5](#35-amateur-radio-satellite-name)) |
-| Default RTC to proc time ([`RtcManager.fpp`](https://github.com/Open-Source-Space-Foundation/proves-core-reference/blob/451c5bcb74e38cc23942521ad2d1223b34a5aca9/PROVESFlightControllerReference/Components/Drv/RtcManager/RtcManager.fpp#L20)) | Set `default` to `TB_PROC_TIME` |
-
-### TXST — *Maia*
-
-| Item | Value |
-|---|---|
-| Spacecraft ID (`ComCfg.fpp`) | `5` |
-| Amateur radio name | `Maia` (see [§3.5](#35-amateur-radio-satellite-name)) |
-| Extra | Merge the Mosaic component into the `configuration` branch |
-
-> Spacecraft IDs are given above as decimal; `ComCfg.fpp` takes hex (`0x0004`, `0x0005`). Confirm
-> which is intended.
 
 ---
 
