@@ -237,10 +237,7 @@ modeManager.loadSwitchTurnOff[0] -> face0LoadSwitch.turnOff
 | Spacecraft ID (`ComCfg.fpp`) | `5` |
 | Extra | Merge the Mosaic component into the `configuration` branch |
 
-> Spacecraft IDs are given above as decimal; `ComCfg.fpp` takes hex (`0x0004`, `0x0005`). Confirm
-> which is intended.
-
-### 3.6 Spacecraft ID
+#### Set the Spacecraft ID
 
 Set the assigned SCID for this satellite so ground stations can identify your satellite from other PROVES Kit-based satellites.
 
@@ -256,7 +253,7 @@ module ComCfg {
 Remember to update the ground side to match the YAMCS adapter's
 `SPACECRAFT_ID` (decimal) and `yamcs/yamcs-data/etc/yamcs.fprime-project.yaml`.
 
-### 3.7 Verify the authentication bypass allowlist
+### 3.6 Verify the authentication bypass allowlist
 
 `ProvesRouter` accepts a small set of opcodes without authentication (so an unsynced ground
 station can still no-op the satellite and read back its sequence number). That allowlist is a
@@ -295,7 +292,7 @@ before deciding it is harmless). A stale entry is a security-relevant defect: it
 disables a needed bypass, or leaves an unauthenticated hole pointing at whatever command inherited
 that opcode.
 
-### 3.8 Radio downlink delay
+### 3.7 Radio downlink delay
 
 When multiple PROVES satellites deploy into the same orbit on the same frequency
 allocation, set `ComDelay` so they do not transmit on top of each other.
@@ -353,12 +350,12 @@ R00:00:00 ReferenceDeployment.telemetryDelay.DIVIDER_PRM_SET, 299
 Set the flight value in **both** places — the FPP default (what runs if the startup sequence never
 executes) and `sequences/startup.seq` — or the two will disagree.
 
-### 3.9 Mission-specific extras
+### 3.8 Mission-specific extras
 
 Anything else this satellite needs: payload components merged in, camera configuration, additional
 sequences. Keep these as separate commits on `configuration` so upstream merges stay readable.
 
-### 3.10 Enable hard-coded startup — **flight build only**
+### 3.9 Enable hard-coded startup — **flight build only**
 
 `PROVESFlightControllerReference/Components/StartupManager/HardCodedStartup.h`:
 
