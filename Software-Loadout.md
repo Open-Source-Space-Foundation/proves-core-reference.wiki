@@ -4,6 +4,7 @@ Please feel free to start and flesh this out if you feel inclined!
 
 TODO: Update current list with links to previous examples. Probably use david-cubesat repo `configure` branch as example. Maybe a video showing how to determine spacecraft orientation? Maybe make each bullet a separate section. Explain how to load sequences with screenshots and so on and so on.
 
+* Set hmac key in TcSecurityDeframer: PR #472
 * Format filesystem
 * load sequences
 * determine spacecraft orientation and set in `ImuManager.fpp` 
