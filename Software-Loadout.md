@@ -49,9 +49,6 @@ it is `PROVESFlightControllerReference/`. Paths below use the current name.
 
 You need, per the [reference README](https://github.com/Open-Source-Space-Foundation/proves-core-reference):
 
-- F´ and Zephyr host dependencies installed
-- `uv` installed globally
-- A flight controller board (v5c/v5d/v5e) with the MCUBoot bootloader already flashed
 - The mission secrets bundle (see [§3.1](#31-hmac-authentication-key)) — signing key + HMAC key
 
 Everything else (`fprime-venv`, Zephyr workspace, SDK) is set up by `make`.
@@ -97,9 +94,6 @@ git checkout configuration
 git merge upstream/main
 ```
 
-`david-cubesat` does exactly this — its history is a series of `Merge branch 'main' of
-.../proves-core-reference into configuration` commits interleaved with the four config commits.
-
 ---
 
 ## 2. Bring up the ground station
@@ -134,20 +128,6 @@ agree:
 ```shell
 make sync-sequence-number
 ```
-
-### 2.2 YAMCS (optional)
-
-```shell
-make fprime-venv          # first time only: generates config + applies patches
-UART_DEVICE=/dev/ttyXXX make yamcs
-```
-
-Web UI at <http://localhost:8090>. Stop cleanly with `make yamcs-stop`.
-
-If you change the spacecraft ID ([§3.6](#36-spacecraft-id)), the YAMCS side must be told about it
-too — the adapter takes `SPACECRAFT_ID` and the instance config
-`yamcs/yamcs-data/etc/yamcs.fprime-project.yaml` carries a `spacecraftId` field. Both must match
-`ComCfg.fpp`.
 
 ---
 
@@ -190,10 +170,6 @@ Rules for flight:
 - `keys/proves.pem` must match the key the flashed MCUBoot bootloader was built with, or signed
   images will not boot.
 
-> **NEEDS CONFIRMATION:** the original checklist referenced *"Set hmac key in TcSecurityDeframer:
-> PR #472"*. Confirm whether PR #472 introduced anything beyond the `AuthDefaultKey.h` /
-> `copy-secrets` flow described here (e.g. a per-SPI key table).
-
 ### 3.2 Spacecraft orientation → `ImuManager.fpp`
 
 The IMU is soldered to the board in a fixed orientation, but the board's orientation inside the
@@ -206,21 +182,27 @@ param AXIS_ORIENTATION: AxisOrientation default AxisOrientation.STANDARD id 3
 
 Allowed values: `STANDARD`, `ROTATED_90_DEG_CW`, `ROTATED_90_DEG_CCW`, `ROTATED_180_DEG`.
 
-`david-cubesat` set `ROTATED_180_DEG`.
 
-**How to determine it:** with the satellite assembled and the GDS connected, watch the IMU
-telemetry while rotating the spacecraft about each body axis in turn, and pick the orientation
-that makes the reported axes agree with the mechanical body frame (+X out the +X face, etc.).
-Getting this wrong inverts detumble control and will spin the satellite up rather than down —
-verify it before enabling detumble.
+**How to determine it:** with the satellite assembled and the GDS connected, place the satellite so that
+it is sitting on it's side (usually on a solar board) and the text of the top cap is right-side-up. Watch
+the IMU telemetry and pick the orientation that makes the acceleration of gravity read `-9.8` on the Y axis.
+Another way to visualize this is to consider the satellite to be on an X/Y coordinate plane where X is the
+surface of the table and Y flows from the ceiling to the floor. In this scenario, gravity is a vector flowing
+through the top face of the satellite through the bottom face of the satellite.
 
-> **NEEDS CONFIRMATION:** there is no written procedure for the orientation check. A short video
-> or step-by-step (which telemetry channel, which expected sign per axis) should be added here.
+This step is important if you do not have 4 equivalent solar boards to control the craft.
+
+> **TODO:** A short video should be added here.
 
 ### 3.3 Detumble wiring → `topology.fpp`
 
 Which magnetorquer drives which body axis depends on how the face boards are populated and
-cabled. Fix it in the `connections DetumbleManager` block of
+cabled. Setup your satellite the same way as in the previous step: sitting on it's side
+(usually on a solar board) and the text of the top cap is right-side-up. In the GDS, turn
+on each face. If you're looking at the top cap and the right face lights turns on, it is the
+X+, left is X-, top is Y+ making the final face is Y-.
+
+These settings are found in the `connections DetumbleManager` block of
 `PROVESFlightControllerReference/ReferenceDeployment/Top/topology.fpp`:
 
 ```
@@ -234,7 +216,6 @@ detumbleManager.zMinusStart -> drv2605Face5Manager.start
 …and the matching `...Stop` block immediately below it. **Both blocks must be remapped
 identically** — a mismatch leaves a coil energized.
 
-`david-cubesat` swapped faces 1↔3 for the X−/Y+ pair:
 
 ```
 detumbleManager.xMinusStart -> drv2605Face3Manager.start
@@ -246,8 +227,8 @@ Also set the coil electrical parameters in
 `PROVESFlightControllerReference/Components/DetumbleManager/DetumbleManager.fpp` to match the
 coils actually flown — `X_PLUS_RESISTANCE`, `X_MINUS_RESISTANCE`, `Y_PLUS_RESISTANCE`,
 `Y_MINUS_RESISTANCE` (and voltage / length / width / shape if the coil geometry differs).
-`david-cubesat` changed resistance from the `13` Ω default to `57.2` Ω. These feed the dipole
-calculation in the B-dot controller, so wrong values mean wrong actuation magnitude.
+
+> **TODO:** Add a step-by-step guide to determine coil parameters.
 
 ### 3.4 Mode manager load switches → `topology.fpp`
 
