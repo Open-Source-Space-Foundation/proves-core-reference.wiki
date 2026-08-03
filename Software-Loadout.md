@@ -227,15 +227,15 @@ modeManager.loadSwitchTurnOff[0] -> face0LoadSwitch.turnOff
 
 | Item | Value |
 |---|---|
-| Spacecraft ID (`ComCfg.fpp`) | `4` |
+| Spacecraft ID (See instructions below) | `4` |
 | Default RTC to proc time ([`RtcManager.fpp`](https://github.com/Open-Source-Space-Foundation/proves-core-reference/blob/451c5bcb74e38cc23942521ad2d1223b34a5aca9/PROVESFlightControllerReference/Components/Drv/RtcManager/RtcManager.fpp#L20)) | Set `default` to `TB_PROC_TIME` |
 
 #### TXST — *Maia*
 
 | Item | Value |
 |---|---|
-| Spacecraft ID (`ComCfg.fpp`) | `5` |
-| Extra | Merge the Mosaic component into the `configuration` branch |
+| Spacecraft ID (See instructions below) | `5` |
+| Extra | Merge the [Mosaic component PR](https://github.com/txst-space-lab/proves-core-reference/pull/5) into the `configuration` branch |
 
 #### Set the Spacecraft ID
 
