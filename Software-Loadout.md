@@ -407,18 +407,6 @@ of the startup sequence**. That is the backstop that gets the satellite talking 
 Leave it at `0` for all ground testing so the radio cannot key up in the lab. This is the last
 software change before delivery.
 
-### 3.11 Disarm/arm the antenna deployer
-
-The antenna deployer treats the existence of its state file as "already deployed":
-
-| Parameter | Default |
-|---|---|
-| `DEPLOYED_STATE_FILE` | `//antenna/antenna_deployer.bin` |
-
-So a satellite that has ever deployed on the bench will refuse to deploy in orbit until that file
-is gone. **Deleting the file (and its `antenna` directory) re-arms the deployer.** This is done on
-the flight filesystem, not in source — see [§5.4](#54-arm-the-antenna-deployer).
-
 ---
 
 ## 4. Build and flash the flight image
@@ -433,13 +421,6 @@ This produces, at the repo root:
 |---|---|
 | `bootable.uf2` | Copy to the board in UF2 bootloader mode |
 | `bootable.signed.hex` | Flash over SWD (`make debug-install bootable.signed.hex`) |
-
-Also confirm the Zephyr UART console is off — console text on the serial line corrupts the F´
-downlink:
-
-```shell
-make check-console-disabled
-```
 
 Flash by putting the board into UF2 bootloader mode and copying:
 
@@ -464,15 +445,8 @@ start, sequence number, old telemetry, stale antenna state:
 ReferenceDeployment.fsFormat.FORMAT
 ```
 
-or, via the integration test. Note that the default `FILTER` in the Makefile *excludes* this test,
-so you must override it:
-
-```shell
-make test-integration TEST=format_filesystem FILTER=format_filesystem
-```
-
-> ⚠️ Destructive, and the satellite may need a manual restart afterwards. Do this **before**
-> uploading sequences, not after.
+> ⚠️ Destructive, the satellite will not be happy about this and will crash. The hardware watchdog
+> will reboot the satellite after some time.
 
 ### 5.2 Load sequences
 
@@ -520,11 +494,7 @@ FileHandling.fileManager.RemoveFile, /startup.bin
 Remove telemetry and data files accumulated during ground testing so the first downlink after
 deployment contains only flight data.
 
-> **NEEDS CONFIRMATION:** [PreFlight Testing](PreFlight-Testing) refers to a `pre_deployment.tlm`
-> file, but no component in current `main` writes a file by that name, and there is no
-> `ComLogger`/`DpManager` instance in the topology. Confirm which files this step actually targets.
-> In the meantime, `FORMAT` ([§5.1](#51-format-the-filesystem)) clears everything, and
-> `FileHandling.fileManager.ListDirectory /` shows what is actually on the board.
+> **TODO** Needs step-by-step guide
 
 ### 5.4 Arm the antenna deployer
 
@@ -542,16 +512,9 @@ the single check that decides whether the antenna deploys in orbit.
 ### 5.5 Preload the update image into the second bootloader slot
 
 MCUBoot is built with two image slots so the satellite can be updated on orbit and roll back if
-the new image misbehaves. `FlashWorker::REGION_NUMBER = 2` targets slot 1 (region 0 =
-bootloader, 1 = slot0, 2 = slot1).
+the new image misbehaves.
 
-Before delivery, **preload** the update image (USP) into the second slot and stop there — do not
-boot it and do not confirm it. The point is to have the image already on board so an on-orbit
-update is a short command sequence rather than a long file uplink over LoRa.
-
-> **NEEDS CONFIRMATION:** "USP" is not defined anywhere in the source tree. Confirm what it
-> expands to and whether the preloaded image is the same build as the one in slot 0 or a distinct
-> update package.
+**TODO** Review guide below.
 
 #### Uplink the image
 
