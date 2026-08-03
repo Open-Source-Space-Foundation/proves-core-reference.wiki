@@ -1,9 +1,14 @@
 > # ⚠️ Work in Progress
-> Need help with:
-> 3.3: need a step-by-step guide to determine coil parameters
-> 5.3: need a step-by-step guide on how to remove existing telemetry (is this only valid with the tlm archive component?)
-> 5.5: need an expert review of OTA procedure AND explanation why you load into a slot but don't boot from it?
+>
 > If you find something confusing, please let @nateinaction know OR contribute clarification directly to the Wiki.
+>
+> Need help with:
+>
+> 3.3: need a step-by-step guide to determine coil parameters
+>
+> 5.3: need a step-by-step guide on how to remove existing telemetry (is this only valid with the tlm archive component?)
+>
+> 5.5: need an expert review of OTA procedure AND explanation why you load into a slot but don't boot from it?
 
 How to take a stock `proves-core-reference` and turn it into the flight build for a specific
 PROVES Kit satellite, then get that build and its supporting files onto the flight controller
