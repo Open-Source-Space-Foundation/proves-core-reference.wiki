@@ -5,12 +5,12 @@ Please feel free to start and flesh this out if you feel inclined!
 TODO: Update current list with links to previous examples. Probably use david-cubesat repo `configure` branch as example. Maybe a video showing how to determine spacecraft orientation? Maybe make each bullet a separate section. Explain how to load sequences with screenshots and so on and so on.
 
 * load sequences
-* determine spacecraft orientation and set in `ImuManager.fpp`
+* determine spacecraft orientation and set in `ImuManager.fpp` 
 * wire detumble Manager in topology
 * wire mode manager in topology
-* Set spacecraft ID in `ComCfg.fpp`
-* Set Sat NameArg in Amateur Radio fpp
-* Check bypass commands
+* Set spacecraft ID in `ComCfg.fpp` (4 & 5)
+* Set Sat NameArg in Amateur Radio fpp (Taygeta & Maia)
+* Check bypass commands (F-Prime Dictionary, make sure the Op-Code numbers are the same as the kBypassOpCodes in Bypasser.cpp)
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
