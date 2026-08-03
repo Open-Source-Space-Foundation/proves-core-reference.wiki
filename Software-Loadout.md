@@ -11,7 +11,7 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * wire mode manager in topology
 * Set spacecraft ID in `ComCfg.fpp` (4 & 5)
 * Set Sat NameArg in Amateur Radio fpp (Taygeta & Maia)
-* Check bypass commands (F-Prime Dictionary, make sure the Op-Code numbers are the same as the kBypassOpCodes in Bypasser.cpp)
+* Check bypass commands (F-Prime Dictionary ReferenceDeploymentTopologyDictionary.json, make sure the Op-Code numbers are the same as the kBypassOpCodes in Bypasser.cpp)
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
