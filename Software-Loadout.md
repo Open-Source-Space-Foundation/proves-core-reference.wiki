@@ -10,14 +10,14 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * determine spacecraft orientation and set in `ImuManager.fpp` 
 * wire detumble Manager in topology
 * wire mode manager in topology
-* Set spacecraft ID in `ComCfg.fpp` (4 & 5)
-* Set Sat NameArg in Amateur Radio fpp (Taygeta & Maia)
+* Set spacecraft ID in `ComCfg.fpp`
+* Set Sat NameArg in Amateur Radio fpp
 * Check bypass commands (F-Prime Dictionary ReferenceDeploymentTopologyDictionary.json, make sure the Op-Code numbers are the same as the kBypassOpCodes in Bypasser.cpp)
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
 * Uplink code into second bootloader slot
-* (Cal Poly Pomona only) Set RTC time to Proc time
+
 * Delete pre-deployment telemetry
 
 Write Down the Following Values:
@@ -25,3 +25,13 @@ Write Down the Following Values:
 * Sequence Number
 * List all files
 * Idle Power Consumption
+
+Cal Poly only:
+* Set Spacecraft ID to 4
+* Set NameArg to `Taygeta`
+* Set RTC Time parameter default to Proc time
+
+TXST only:
+* Set Spacecraft ID to 5
+* Set NameArg to `Maia`
+* Merge Mosaic component into branch
