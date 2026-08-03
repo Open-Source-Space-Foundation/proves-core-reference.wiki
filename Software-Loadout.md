@@ -603,11 +603,7 @@ Also record, for the record:
 |---|---|
 | Spacecraft ID (`ComCfg.fpp`) | `4` |
 | Amateur radio name | `Taygeta` (see [§3.5](#35-amateur-radio-satellite-name)) |
-| RTC time parameter | Default set to Proc time |
-
-> **NEEDS CONFIRMATION:** the exact `RtcManager` parameter to change for "RTC Time parameter
-> default to Proc time" is not named in the source checklist. See the
-> [RtcManager SDD](https://open-source-space-foundation.github.io/proves-core-reference/components/RtcManager/).
+| Default RTC to proc time ([`RtcManager.fpp`](https://github.com/Open-Source-Space-Foundation/proves-core-reference/blob/451c5bcb74e38cc23942521ad2d1223b34a5aca9/PROVESFlightControllerReference/Components/Drv/RtcManager/RtcManager.fpp#L20)) | Set `default` to `TB_PROC_TIME` |
 
 ### TXST — *Maia*
 
