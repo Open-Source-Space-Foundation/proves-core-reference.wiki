@@ -1,4 +1,9 @@
 > # ⚠️ Work in Progress
+> Need help with:
+> 3.3: need a step-by-step guide to determine coil parameters
+> 5.3: need a step-by-step guide on how to remove existing telemetry (is this only valid with the tlm archive component?)
+> 5.5: need an expert review of OTA procedure AND explanation why you load into a slot but don't boot from it?
+> If you find something confusing, please let @nateinaction know OR contribute clarification directly to the Wiki.
 
 How to take a stock `proves-core-reference` and turn it into the flight build for a specific
 PROVES Kit satellite, then get that build and its supporting files onto the flight controller
@@ -480,7 +485,7 @@ the single check that decides whether the antenna deploys in orbit.
 MCUBoot is built with two image slots so the satellite can be updated on orbit and roll back if
 the new image misbehaves.
 
-**TODO** Review guide below.
+> **TODO** Review guide below.
 
 #### Uplink the image
 
