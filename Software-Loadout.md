@@ -328,22 +328,57 @@ that opcode.
 
 ### 3.8 Radio downlink delay
 
-`ComDelay` divides the 1 Hz rate group to set the beacon/downlink cadence.
+When multiple PROVES satellites deploy into the same orbit on the same frequency
+allocation, set `ComDelay` so they do not transmit on top of each other.
+
+**How it works.** `ComDelay` sits between the radio's flow control and the framer.
+It counts rate-group ticks and releases a "ready to send" token only once every
+`DIVIDER + 1` ticks, holding the downlink off in between:
+
+    period = (DIVIDER + 1) x tick interval
+
+There are two instances, on different rate groups:
+
+| Instance         | Rate group | Divider | Period |
+|------------------|-----------|---------|--------|
+| `downlinkDelay`  | 10 Hz     | 299     | 30 s   |
+| `telemetryDelay` | 1 Hz      | 29      | 30 s   |
+
+**Why it separates satellites.** Nothing synchronizes the constellation — each
+board counts ticks from its own boot on its own crystal. If two satellites run the
+same cadence, then once they drift into alignment they *stay* aligned for hours,
+because only crystal error pulls them apart again. Give them cadences that are not
+simple multiples of one another and any overlap drifts back out within a cycle or
+two instead of beating in lockstep.
+
+Because the period is `DIVIDER + 1` ticks, the value that must be distinct and
+co-prime across the pod is **`DIVIDER + 1`, not the divider itself**. So pick a
+prime and subtract one. Near 30 s on the 10 Hz group:
+
+| `DIVIDER` | Period ticks (prime) | Period |
+|-----------|----------------------|--------|
+| 292       | 293                  | 29.3 s |
+| 306       | 307                  | 30.7 s |
+| 310       | 311                  | 31.1 s |
+| 312       | 313                  | 31.3 s |
+| 316       | 317                  | 31.7 s |
+
+This spreads collisions out and shares them fairly; it does not make them rare.
+Collision *frequency* is driven by how much airtime each satellite uses, so keep
+relying on retransmission.
+
+The `ComDelay` divides the 1 Hz rate group to set the beacon/downlink cadence.
 `PROVESFlightControllerReference/Components/ComDelay/ComDelay.fpp`:
 
 ```
 constant DEFAULT_DIVIDER = 299 # On a 1Hz input, outputs every ~30s
 ```
 
-Pick a **prime** number that no other satellite deploying from the same pod is using. The point is
-to keep transmit windows from repeatedly colliding — with co-prime periods, two satellites that
-happen to align drift apart again instead of beating in lockstep.
-
 There are two dividers in play, and the startup sequence sets both at runtime:
 
 ```
 R00:00:00 ReferenceDeployment.downlinkDelay.DIVIDER_PRM_SET, 299
-R00:00:00 ReferenceDeployment.telemetryDelay.DIVIDER_PRM_SET, 29
+R00:00:00 ReferenceDeployment.telemetryDelay.DIVIDER_PRM_SET, 299
 ```
 
 Set the flight value in **both** places — the FPP default (what runs if the startup sequence never
