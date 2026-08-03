@@ -16,7 +16,9 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
-* Uplink code into second bootloader slot
+* Uplink code into second bootloader slot (USP - preload but do not use)
+* (Cal Poly Pomona only) Set RTC time to Proc time
+* Delete pre-deployment telemetry
 
 * Delete pre-deployment telemetry
 
@@ -35,3 +37,9 @@ TXST only:
 * Set Spacecraft ID to 5
 * Set NameArg to `Maia`
 * Merge Mosaic component into branch
+
+Once the USP code is in the filesystem:
+* Update.updater.UPDATE_IMAGE_FROM
+* Use scripts in the tools/bin/calculate-crc.py to get CRC calculator to calculate CRC of zephyr.signed.bin
+* Update.updater.PREPARE_UPDATE (software will freeze for a little)
+* Update.updater.CONFIGURE_NEXT_BOOT, TEST
