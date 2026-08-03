@@ -17,9 +17,6 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Delete Antenna folder to set the satellite to armed
 * Change the HardCodedStartup.h for to 1 
 * Uplink code into second bootloader slot (USP - preload but do not use)
-* (Cal Poly Pomona only) Set RTC time to Proc time
-* Delete pre-deployment telemetry
-
 * Delete pre-deployment telemetry
 
 Write Down the Following Values:
