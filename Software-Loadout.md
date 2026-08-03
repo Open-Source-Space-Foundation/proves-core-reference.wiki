@@ -14,7 +14,6 @@ TODO: Update current list with links to previous examples. Probably use david-cu
 * Check bypass commands (F-Prime Dictionary ReferenceDeploymentTopologyDictionary.json, make sure the Op-Code numbers are the same as the kBypassOpCodes in Bypasser.cpp)
 * Set radio downlink delay to a prime number that is not the same as any satellites deploying in the same pod
 * Delete Antenna folder to set the satellite to armed
-* Record idle power consumption on the ground
 * Change the HardCodedStartup.h for to 1 
 * Uplink code into second bootloader slot
 * (Cal Poly Pomona only) Set RTC time to Proc time
@@ -24,3 +23,4 @@ Write Down the Following Values:
 * Boot Count
 * Sequence Number
 * List all files
+* Idle Power Consumption
