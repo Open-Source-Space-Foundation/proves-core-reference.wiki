@@ -184,7 +184,7 @@ Allowed values: `STANDARD`, `ROTATED_90_DEG_CW`, `ROTATED_90_DEG_CCW`, `ROTATED_
 
 
 **How to determine it:** with the satellite assembled and the GDS connected, place the satellite so that
-it is sitting on it's side (usually on a solar board) and the text of the top cap is right-side-up. Watch
+it is sitting on its side (usually on a solar board) and the text of the top cap is right-side-up. Watch
 the IMU telemetry and pick the orientation that makes the acceleration of gravity read `-9.8` on the Y axis.
 Another way to visualize this is to consider the satellite to be on an X/Y coordinate plane where X is the
 surface of the table and Y flows from the ceiling to the floor. In this scenario, gravity is a vector flowing
@@ -197,10 +197,12 @@ This step is important if you do not have 4 equivalent solar boards to control t
 ### 3.3 Detumble wiring → `topology.fpp`
 
 Which magnetorquer drives which body axis depends on how the face boards are populated and
-cabled. Setup your satellite the same way as in the previous step: sitting on it's side
+cabled. Setup your satellite the same way as in the previous step: sitting on its side
 (usually on a solar board) and the text of the top cap is right-side-up. In the GDS, turn
 on each face. If you're looking at the top cap and the right face lights turns on, it is the
 X+, left is X-, top is Y+ making the final face is Y-.
+
+This step ensures that detumble is torquing the satellite in the correct direction; without it, detumble may introduce spin to your satellite.
 
 These settings are found in the `connections DetumbleManager` block of
 `PROVESFlightControllerReference/ReferenceDeployment/Top/topology.fpp`:
@@ -227,6 +229,7 @@ Also set the coil electrical parameters in
 `PROVESFlightControllerReference/Components/DetumbleManager/DetumbleManager.fpp` to match the
 coils actually flown — `X_PLUS_RESISTANCE`, `X_MINUS_RESISTANCE`, `Y_PLUS_RESISTANCE`,
 `Y_MINUS_RESISTANCE` (and voltage / length / width / shape if the coil geometry differs).
+If you do not know these numbers, detumbling may take longer or may not work at all.
 
 > **TODO:** Add a step-by-step guide to determine coil parameters.
 
@@ -237,14 +240,14 @@ The reference ships with **all of those connections commented out**, marked
 `TODO(ALLTEAMS)` — meaning a stock build never powers a face back on after safe mode. You must
 wire the faces this satellite actually flies:
 
+This step helps ensure your satellite conserves power when it's low on battery.
+
 ```
 # In connections ModeManager, topology.fpp
 # TODO(ALLTEAMS): Configure the faces you want to automatically turn on
 # modeManager.loadSwitchTurnOn[0] -> face4LoadSwitch.turnOn
 # ...
 ```
-
-`david-cubesat` enabled five faces and dropped the payload switches from the turn-off list too:
 
 ```
 modeManager.loadSwitchTurnOn[0] -> face0LoadSwitch.turnOn
@@ -256,14 +259,6 @@ modeManager.loadSwitchTurnOn[4] -> face5LoadSwitch.turnOn
 modeManager.loadSwitchTurnOff[0] -> face0LoadSwitch.turnOff
 ... (same five)
 ```
-
-Notes:
-
-- The array indices are just port slots; they do **not** have to follow the commented index →
-  face mapping. Keep `turnOn[n]` and `turnOff[n]` pointing at the same switch.
-- Payload power/battery switches are deliberately left out of the automatic turn-on — payload
-  power is commanded separately.
-- Faces with no populated board should not be listed, so safe-mode exit does not power dead rails.
 
 ### 3.5 Amateur radio satellite name
 
