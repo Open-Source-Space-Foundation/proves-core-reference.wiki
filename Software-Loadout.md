@@ -196,11 +196,20 @@ detumbleManager.yPlusStart  -> drv2605Face1Manager.start
 detumbleManager.yMinusStart -> drv2605Face2Manager.start
 ```
 
-Also set the coil electrical parameters in
+Also set the coil electrical parameter defaults in
 `PROVESFlightControllerReference/Components/DetumbleManager/DetumbleManager.fpp` to match the
 coils actually flown — `X_PLUS_RESISTANCE`, `X_MINUS_RESISTANCE`, `Y_PLUS_RESISTANCE`,
 `Y_MINUS_RESISTANCE` (and voltage / length / width / shape if the coil geometry differs).
 If you do not know these numbers, detumbling may take longer or may not work at all.
+
+```
+# --- X+ Coil ---
+param X_PLUS_VOLTAGE: F64 default 3.3 id 9
+param X_PLUS_RESISTANCE: F64 default 57.2 id 10
+param X_PLUS_LENGTH: F64 default 0.053 id 12
+param X_PLUS_WIDTH: F64 default 0.045 id 13
+param X_PLUS_SHAPE: CoilShape default CoilShape.RECTANGULAR id 33
+```
 
 > **TODO:** Add a step-by-step guide to determine coil parameters.
 
