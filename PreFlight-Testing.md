@@ -27,7 +27,7 @@ Using the Radio as an operator, uplink the sequences and run the day in the life
 
 4. Over the Air update Testing
 
-- Do an over the air update over the radio.
+- Do an over the air update over the radio. Test that you can revert back to the golden parition on command loss, commanded reset and/or fault from the test parition. 
 
 5. Payload Testing
 Because these satellites have specific non-camera payloads, Run the payload in nominal and off nominal conditions. This includes getting data down.
